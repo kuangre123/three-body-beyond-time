@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三体：岁月之外 · THREE-BODY: BEYOND TIME (全配音导演剪辑典藏版)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='18' r='9' fill='%23fbbf24'/%3E%3Ccircle cx='18' cy='42' r='8' fill='%2338bdf8'/%3E%3Ccircle cx='46' cy='42' r='8' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-BpQiyj0V.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-core-5wMM8kWc.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-addons-Cs_3IzPT.js">
+  <link rel="modulepreload" crossorigin href="./assets/engine-systems-DQnk2_BA.js">
+  <link rel="modulepreload" crossorigin href="./assets/saga-chapters-Cl-aC-UF.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BcuwbJs0.css">
+</head>
+<body>
+  <div id="webgl-root"></div>
+  <!-- Fullscreen Tactile Screen Impact Flash Overlay -->
+  <div id="vfx-flash-overlay" class="vfx-flash-overlay"></div>
+  <!-- Animated Golden Civilization Spark Unlock Toast -->
+  <div id="spark-toast" class="spark-toast hidden">
+    <span class="spark-toast-icon">✦</span>
+    <div>
+      <div id="spark-toast-title" class="spark-toast-title">文明火种点亮</div>
+      <div id="spark-toast-desc" class="spark-toast-desc"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 3D WORLD-SPACE FLOATING INTERACTIVE PINS ==================== -->
+  <div id="world-pins-layer" class="world-pins-layer hidden"></div>
+
+  <!-- 3DGS First-Person Crosshair & Live Telemetry Pill -->
+  <div id="fp-reticle" class="fp-reticle hidden"></div>
+  <div id="fp-mode-badge" class="fp-mode-badge hidden"></div>
+
+  <!-- STUDIO 3D MODEL MUSEUM INSPECTOR BANNER -->
+  <div id="museum-banner" class="fp-mode-badge hidden" style="right:auto;left:50%;transform:translateX(-50%);top:86px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border-color:#fde047;color:#fef08a;background:rgba(10,16,32,0.94);max-width:94vw;padding:8px 14px;">
+    <span id="museum-title" style="font-weight:700;">🏛️ 3D 典藏模型博物馆</span>
+    <span id="museum-stats" style="font-size:10.5px;color:#7dd3fc;"></span>
+    <button id="btn-museum-prev" class="tool-btn">◀ 上一件</button>
+    <button id="btn-museum-next" class="tool-btn">下一件 ▶</button>
+    <button id="btn-museum-spin" class="tool-btn">⏸ 暂停旋转</button>
+    <button id="btn-museum-wire" class="tool-btn">🕸️ 线框: 关</button>
+    <button id="btn-museum-light" class="tool-btn">💡 布光: 宇宙冷光</button>
+    <button id="btn-exit-museum" class="tool-btn" style="border-color:#fb7185;color:#fda4af;">✕ 返回场景</button>
+  </div>
+
+  <!-- FULL TRILOGY MOVIE MARATHON BANNER -->
+  <div id="marathon-banner" class="fp-mode-badge hidden" style="right:auto;left:50%;transform:translateX(-50%);top:86px;display:flex;align-items:center;gap:10px;border-color:#38bdf8;color:#e0f2fe;background:rgba(2,6,23,0.92);z-index:29;">
+    <span id="marathon-label">🎞️ 《三体》原著编年史全二十章史诗连播 · 历史节点 1 / 20</span>
+    <button id="btn-stop-marathon" class="tool-btn" style="border-color:#fb7185;color:#fda4af;">✕ 停止连播</button>
+  </div>
+
+  <!-- CLEAN PHOTO MODE EXIT PILL -->
+  <button id="photo-mode-pill" class="tool-btn hidden" style="position:fixed;bottom:16px;right:16px;z-index:40;background:rgba(2,6,23,0.90);border-color:#fde047;color:#fde047;">
+    📷 纯净摄影模式 · 按 [P] 切换胶片滤镜 · 点击或按 [H] 恢复界面
+  </button>
+
+  <!-- LIVE 60FPS WEBM DIRECTOR RECORDING HUD PILL -->
+  <div id="rec-live-pill" class="rec-live-pill hidden">
+    <span class="rec-live-dot"></span>
+    <span class="rec-live-label">REC 60FPS</span>
+    <span id="rec-live-timer" class="rec-live-timer">00:00</span>
+    <button id="btn-rec-live-stop" class="tool-btn" style="border-color:#fb7185;color:#fecdd3;background:rgba(225,29,72,0.28);">⏹ 停录导出 .WebM</button>
+  </div>
+
+  <!-- CUSTOM DIRECTOR CAMERA SPLINE PLAYBACK BANNER -->
+  <div id="cam-rail-pill" class="fp-mode-badge hidden" style="right:auto;left:50%;transform:translateX(-50%);top:94px;display:flex;align-items:center;gap:10px;border-color:#4ade80;color:#dcfce7;background:rgba(2,12,24,0.92);z-index:34;">
+    <span id="cam-rail-label">🎥 自定义导演运镜播放中</span>
+    <button id="btn-cam-rail-stop" class="tool-btn" style="border-color:#fb7185;color:#fda4af;">⏹ 停止运镜 [Esc]</button>
+  </div>
+
+  <!-- ON-SCREEN TOUCH/MOUSE VIRTUAL WALK & STEER MINI-PAD (3DGS & Ch XVII Free-Flight) -->
+  <aside id="virtual-nav-pad" class="virtual-nav-pad hidden">
+    <div class="vpad-head">
+      <span id="vpad-title" class="vpad-title">🧊 3DGS 漫游轮盘</span>
+      <button id="btn-vpad-toggle" class="vpad-mini-btn" title="折叠/展开触控轮盘">−</button>
+    </div>
+    <div id="vpad-body" class="vpad-body">
+      <div class="vpad-row">
+        <button class="vpad-key" data-key="KeyW" title="前进 / 加速">▲<span>W</span></button>
+      </div>
+      <div class="vpad-row">
+        <button class="vpad-key" data-key="KeyA" title="左移 / 左舵">◀<span>A</span></button>
+        <button class="vpad-key" data-key="KeyS" title="后退 / 减速">▼<span>S</span></button>
+        <button class="vpad-key" data-key="KeyD" title="右移 / 右舵">▶<span>D</span></button>
+      </div>
+      <button id="vpad-boost-btn" class="vpad-boost" data-key="ShiftLeft">⚡ Shift 疾跑 / 曲率</button>
+    </div>
+  </aside>
+
+  <!-- ==================== RIGHT-SIDE 3D TACTICAL SCANNER & CODEX CARD ==================== -->
+  <aside id="scanner-card" class="scanner-card hidden">
+    <div class="scanner-top">
+      <span id="scan-cat" class="scan-cat">三体空间实体扫描</span>
+      <button id="btn-close-scanner" class="tool-btn">✕</button>
+    </div>
+    <h3 id="scan-title" class="scan-title"></h3>
+    <div id="scan-specs" class="scan-specs"></div>
+    <p id="scan-lore" class="scan-lore"></p>
+    <div id="scan-actions" class="scan-actions"></div>
+  </aside>
+
+  <!-- ==================== PRECISION SCI-FI SUB-INSTRUMENT MODAL ==================== -->
+  <section id="instrument-modal" class="prologue-overlay hidden" style="z-index:26;">
+    <div class="instrument-card">
+      <div class="drawer-header" style="margin-bottom:4px;">
+        <strong id="inst-title" style="font-size:17px;color:#fde047;"></strong>
+        <button id="btn-close-instrument" class="tool-btn">✕ 关闭仪器</button>
+      </div>
+      <div id="inst-sub" style="font-family:monospace;font-size:11px;color:#38bdf8;margin-bottom:12px;"></div>
+      <div id="inst-body"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2.39:1 ANAMORPHIC CINEMATIC CUTSCENE OVERLAY ==================== -->
+  <section id="cinema-overlay" class="cinema-overlay hidden">
+    <div class="cinema-bar cinema-top">
+      <div class="cinema-meta">
+        <span class="rec-dot"></span>
+        <span id="cinema-stamp">REC // THREE-BODY DIRECTOR'S CUT</span>
+        <span id="cinema-shot-counter" class="shot-pill">SHOT 1 / 3</span>
+      </div>
+      <div class="cinema-actions">
+        <button id="btn-cinema-next" class="tool-btn">⏭ 下一镜头 [Space]</button>
+        <button id="btn-cinema-skip" class="tool-btn">✕ 跳过过场 [Esc]</button>
+      </div>
+    </div>
+
+    <div class="cinema-bar cinema-bottom">
+      <div class="cinema-dialogue-wrap">
+        <div id="cinema-avatar" class="cinema-avatar">叶</div>
+        <div class="cinema-text-col">
+          <div class="cinema-speaker-row">
+            <span id="cinema-speaker" class="cinema-speaker">叶文洁</span>
+            <span id="cinema-role" class="cinema-role">红岸基地发射主控工程师</span>
+          </div>
+          <div id="cinema-line" class="cinema-line"></div>
+          <div id="cinema-line-sub" class="cinema-line-sub"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROLOGUE / TITLE OVERLAY ==================== -->
+  <section id="prologue-screen" class="prologue-overlay">
+    <div class="prologue-card">
+      <div id="prologue-badge" class="era-badge">GRAND 20-ERA COMPLETE ANTHOLOGY // 20 纪元大满贯 · 60 轨配音 · 黑森战棋 [F] · 自定义运镜 [G] · 中英双语 [E]</div>
+      <h1 id="prologue-logo" class="tb-logo">三体 · 岁月之外</h1>
+      <div id="prologue-sub" class="tb-sub">THREE-BODY : BEYOND TIME — 二十纪元原著全编年史与物理沙盒终极典藏版</div>
+      <p id="prologue-intro" class="tb-intro">
+        完整跨越一千八百九十万年二十大篇章（<strong>76 枚文明火种 + 18 台精密仪器 + RK4 混沌沙盒 [O] + 黑暗森林战棋 [F] + 自定义运镜 [G]</strong>）：<br/>
+        <strong>60 段棚级配音与中英双语字幕 [E] + 60FPS 导演录屏影棚 [P] + 11 座 3DGS 实景寻宝 [L] + 荣誉证书 [V]</strong>！
+      </p>
+      <div class="prologue-actions" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <button id="btn-start-saga" class="action-btn gold large">🎬 开启《三体》二十纪元终极史诗</button>
+        <button id="btn-start-marathon" class="action-btn cyan large">🎞️ 按原著真实时间轴连播全二十章电影</button>
+      </div>
+      <div id="preload-status" class="preload-status">正在极速载入首章 3D 核心资产（按需流式加载 + 智能显存防卡死引擎）...</div>
+    </div>
+  </section>
+
+  <!-- ==================== TOP COSMIC ERA TIMELINE BAR ==================== -->
+  <header id="timeline-bar" class="timeline-bar hidden">
+    <div class="timeline-row-top">
+      <div class="brand-mini">
+        <span class="tri-icon">☉☉☉</span>
+        <span id="spark-counter" class="spark-pill" style="cursor:pointer;" title="点击开启文明档案库与高清执剑人荣誉证书 [V]">✦ 0/76</span>
+      </div>
+
+      <nav class="era-tabs" id="era-tabs">
+        <button class="era-tab active" data-ch="0">I.红岸</button>
+        <button class="era-tab" data-ch="1">II.三体</button>
+        <button class="era-tab" data-ch="2">III.古筝</button>
+        <button class="era-tab" data-ch="3">IV.水滴</button>
+        <button class="era-tab" data-ch="4">V.执剑</button>
+        <button class="era-tab" data-ch="5">VI.二向箔</button>
+        <button class="era-tab" data-ch="6">VII.647</button>
+        <button class="era-tab" data-ch="7">VIII.阶梯</button>
+        <button class="era-tab" data-ch="8">IX.魔戒</button>
+        <button class="era-tab" data-ch="9">X.面壁</button>
+        <button class="era-tab" data-ch="10">XI.黑战</button>
+        <button class="era-tab" data-ch="11">XII.智子</button>
+        <button class="era-tab" data-ch="12">XIII.星环</button>
+        <button class="era-tab" data-ch="13">XIV.归茗</button>
+        <button class="era-tab" data-ch="14">XV.审判</button>
+        <button class="era-tab" data-ch="15">XVI.统帅</button>
+        <button class="era-tab" data-ch="16">XVII.巡航</button>
+        <button class="era-tab" data-ch="17">XVIII.黑域</button>
+        <button class="era-tab" data-ch="18">XIX.杨冬</button>
+        <button class="era-tab" data-ch="19">XX.天明</button>
+      </nav>
+    </div>
+
+    <div class="top-tools">
+      <button id="btn-chronology" class="tool-btn" style="border-color:#fde047;color:#fef08a;">[📜编年T]</button>
+      <button id="btn-constellation" class="tool-btn" style="border-color:#f472b6;color:#fbcfe8;">[👥人物C]</button>
+      <button id="btn-starmap" class="tool-btn" style="border-color:#34d399;color:#6ee7b7;">[🌌星图M]</button>
+      <button id="btn-orbit-sandbox" class="tool-btn" style="border-color:#fb923c;color:#fed7aa;">[🪐混沌O]</button>
+      <button id="btn-dark-forest" class="tool-btn" style="border-color:#22c55e;color:#bbf7d0;">[🌲黑森F]</button>
+      <button id="btn-cam-director" class="tool-btn" style="border-color:#38bdf8;color:#e0f2fe;">[🎥运镜G]</button>
+      <button id="btn-relics" class="tool-btn" style="border-color:#f59e0b;color:#fde68a;">[🏺信物L]</button>
+      <button id="btn-quiz-trial" class="tool-btn" style="border-color:#fb7185;color:#fda4af;">[🧠试炼Q]</button>
+      <button id="btn-filter-studio" class="tool-btn" style="border-color:#a78bfa;color:#ddd6fe;">[🎨影棚P]</button>
+      <button id="btn-play-cutscene" class="tool-btn" style="border-color:#fbbf24;color:#fde047;">[🎬过场]</button>
+      <button id="btn-movie-marathon" class="tool-btn" style="border-color:#38bdf8;color:#7dd3fc;">[🎞️连播]</button>
+      <button id="btn-jukebox" class="tool-btn" style="border-color:#c084fc;color:#e9d5ff;">[📖留声J]</button>
+      <button id="btn-soundscape" class="tool-btn" style="border-color:#2dd4bf;color:#99f6e4;">[🎛️声景B]</button>
+      <button id="btn-archive" class="tool-btn" style="border-color:#fbbf24;color:#fef08a;">[🏆证书V]</button>
+      <button id="btn-slots-drawer" class="tool-btn">[🏛️博物]</button>
+      <button id="btn-photo-mode" class="tool-btn">[📷H]</button>
+      <button id="btn-perf-mode" class="tool-btn" style="border-color:#4ade80;color:#86efac;" title="点击切换【均衡高帧防卡死】与【极致超清】渲染模式">[⚡60帧]</button>
+      <button id="btn-lang-toggle" class="tool-btn" style="border-color:#38bdf8;color:#e0f2fe;" title="实时切换中/英双语界面与电影字幕 [E]">[🌐EN]</button>
+      <button id="btn-quick-help" class="tool-btn" style="border-color:#fde047;color:#fef08a;">[⌨️?]</button>
+      <button id="btn-voice-toggle" class="tool-btn">[🎙️]</button>
+      <button id="btn-audio-mute" class="tool-btn">[🔊]</button>
+    </div>
+  </header>
+
+  <!-- ==================== LEFT CHAPTER OBJECTIVES HUD ==================== -->
+  <aside id="objectives-hud" class="objectives-hud hidden">
+    <div class="obj-header" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <span id="obj-header-title">✦ 纪元火种挑战</span>
+      <span id="rank-pill" style="font-size:10px;padding:1px 7px;border-radius:99px;border:1px solid rgba(56,189,248,0.45);color:#38bdf8;">红岸初启者</span>
+    </div>
+    <div class="era-progress-track"><div id="era-progress-fill" class="era-progress-fill" style="width:0%;"></div></div>
+    <ul id="objectives-list" class="objectives-list"></ul>
+  </aside>
+
+  <!-- ==================== CINEMATIC NARRATION BANNER ==================== -->
+  <div id="quote-banner" class="quote-banner hidden">
+    <div id="quote-text" class="quote-text"></div>
+    <div id="quote-author" class="quote-author"></div>
+  </div>
+
+  <!-- ==================== INTERACTIVE 3D MUSEUM & 3DGS PORTAL DRAWER ==================== -->
+  <aside id="slots-drawer" class="slots-drawer hidden">
+    <div class="drawer-header">
+      <strong id="slots-drawer-title">🏛️ 三体空间智能博物馆 (27 模型 + 11 实景)</strong>
+      <button id="btn-close-drawer" class="tool-btn">✕</button>
+    </div>
+    <p id="slots-drawer-hint" class="drawer-hint">点击任意 <strong>3DGS 空间</strong>一键瞬移漫游；点击任意 <strong>3D 模型</strong>在专业展台支持线框、三套布光与 360° 检视！</p>
+    <div id="slots-list" class="slots-list"></div>
+  </aside>
+
+  <!-- ==================== GRAND COSMIC EPILOGUE MODAL ==================== -->
+  <section id="ending-modal" class="prologue-overlay hidden">
+    <div class="prologue-card">
+      <div class="era-badge">BEYOND TIME // 二十纪元原著全编年史大满贯典藏 · 给岁月以文明</div>
+      <h2 class="tb-logo" style="font-size:40px;">给岁月以文明</h2>
+      <div class="tb-sub">从 1979 红岸与良湘物理锁死，到云天明麦田重逢、低光速黑域与 1890 万年新宇宙黎明</div>
+      <p id="ending-summary" class="tb-intro"></p>
+      <div class="prologue-actions" style="display:flex;justify-content:center;gap:12px;">
+        <button id="btn-close-ending" class="action-btn gold">继续自由探索二十大纪元与编年史星图</button>
+        <button id="btn-reset-progress" class="action-btn">重置火种进度重新挑战</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOTTOM INTERACTIVE COMMAND CONSOLE ==================== -->
+  <footer id="command-console" class="command-console hidden">
+    <div id="cam-tip-bar" class="cam-tip">❖ [F]黑暗森林战棋 · [G]自定义分镜运镜 · [O]三体混沌 · [P]胶片与60FPS录屏 · [T]编年史 · [C]17人物 · [B]声景示波 · [V]荣誉证书 · [Esc]关闭</div>
+    <div id="chapter-controls" class="chapter-controls"></div>
+  </footer>
+
+</body>
+</html>
